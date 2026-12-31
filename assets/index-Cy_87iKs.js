@@ -99,7 +99,7 @@ Error generating stack: `+i.message+`
     <div class="brand"><b>دهانات النيل</b></div>
     <div class="doc">
       <h1>فاتورة بيع</h1>
-      <div class="no">رقم <b>${String(o.no).padStart(6,"0")}</b></div>
+      <div class="no">${o.no?`رقم <b>${String(o.no).padStart(6,"0")}</b>`:"مسودة — بدون رقم"}</div>
       <div class="date">${o.date}</div>
     </div>
   </header>
