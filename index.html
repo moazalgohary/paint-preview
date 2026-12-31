@@ -3,11 +3,49 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
     <title>دهانات النيل — نظام المبيعات</title>
-    <script type="module" crossorigin src="./assets/index-BHJnRF2n.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DCcA1F4d.css">
+    <script type="module" crossorigin src="./assets/index-dZVEJ_Vn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D4mTL9Sk.css">
   </head>
   <body>
+    <script>
+      // 1) كنس أي service worker قديم على الدومين ده (نسخة الاتجاهات القديمة).
+      // 2) لو ملف الـJS مش بيتحمّل (كاش قديم أو ملف اتشال) — إعادة تحميل مرة واحدة بكسر كاش.
+      (function () {
+        try {
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function (rs) {
+              rs.forEach(function (r) { r.unregister(); });
+            });
+          }
+          if (window.caches && caches.keys) {
+            caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
+          }
+        } catch (e) {}
+        var KEY = 'paint.reloaded';
+        window.addEventListener('error', function (ev) {
+          var t = ev.target;
+          if (t && t.tagName === 'SCRIPT' && !sessionStorage.getItem(KEY)) {
+            sessionStorage.setItem(KEY, '1');
+            var u = new URL(location.href);
+            u.searchParams.set('v', Date.now());
+            location.replace(u.toString());
+          }
+        }, true);
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            var root = document.getElementById('root');
+            if (root && root.childElementCount === 0 && !sessionStorage.getItem(KEY)) {
+              sessionStorage.setItem(KEY, '1');
+              var u = new URL(location.href);
+              u.searchParams.set('v', Date.now());
+              location.replace(u.toString());
+            }
+          }, 2500);
+        });
+      })();
+    </script>
     <div id="root"></div>
   </body>
 </html>
