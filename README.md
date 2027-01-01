@@ -1,2 +1,1 @@
-# paint-preview
-Paint sales preview
+paint-preview
